@@ -18,7 +18,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectAreaById }) =>
       <div className="zl-hero-copy-wrap">
         <div className="zl-hero-copy">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E6ECEF] bg-white px-[15px] py-[8px] text-[12px] font-bold text-[#0D331E] shadow-[0_8px_24px_rgba(6,31,51,0.04)]">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/85 bg-white/75 backdrop-blur-md ring-1 ring-[#E6ECEF]/80 px-4 py-2 text-[12.5px] font-bold text-[#0D331E] shadow-[0_8px_24px_rgba(6,31,51,0.05)]">
             <span>Sirf Plots</span>
             <span className="h-1 w-1 rounded-full bg-[#BC831D]" />
             <span>100% Verified</span>
@@ -29,18 +29,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectAreaById }) =>
           {/* Headline — Hinglish Discover section */}
           <h1 className="zl-hero-h1 mt-4">
             Bhagalpur mein verified plots aur high-growth areas{' '}
-            <span className="text-[#0D331E]">discover karein</span>
+            <span className="font-serif italic font-bold text-[#0D331E]">discover karein</span>
           </h1>
 
-          {/* Subtitle */}
-          <p className="mt-4 max-w-[500px] text-[16px] lg:text-[16.5px] font-normal leading-[1.65] text-[#4E5C6A]">
-            Tilkamanjhi, Adampur, Barari, Zero Mile, Jicho Bypass, Mundichak, Sabour aur
-            Jagdishpur mein zameen lena ab hua aasaan — pakke kagaz aur local advisor support ek
-            saath.
+          {/* Concise Subtitle */}
+          <p className="mt-4 max-w-[490px] text-[17px] lg:text-[18px] font-medium leading-[1.6] text-[#4E5C6A]">
+            Tilkamanjhi, Zero Mile, Sabour, Barari aur Jicho Bypass — pakke kagaz aur sahi rate ek
+            jagah.
           </p>
 
           {/* Rotating Tagline */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] sm:text-[21px] font-bold tracking-tight text-[#0E1B2A]">
+          <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[17px] sm:text-[22px] font-bold tracking-tight text-[#0E1B2A]">
             <span className="inline-flex items-center gap-2 shrink-0 whitespace-nowrap">
               <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D8B77B]/60 bg-white shadow-xs">
                 <ShieldCheck className="h-4 w-4 text-[#BC831D]" />

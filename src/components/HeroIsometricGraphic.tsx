@@ -18,14 +18,14 @@ export const HeroIsometricGraphic: React.FC<{
     tone: 'green' | 'gold';
     pillW: number;
   }[] = [
-    { id: 'barari', label: 'Barari', x: 1236, y: 186, tone: 'green', pillW: 66 },
-    { id: 'zero-mile', label: 'Zero Mile', x: 1155, y: 274, tone: 'gold', pillW: 84 },
-    { id: 'sabour', label: 'Sabour', x: 1388, y: 392, tone: 'green', pillW: 72 },
-    { id: 'adampur', label: 'Adampur', x: 825, y: 180, tone: 'gold', pillW: 84 },
-    { id: 'tilkamanjhi', label: 'Tilkamanjhi', x: 668, y: 355, tone: 'green', pillW: 96 },
-    { id: 'mundichak', label: 'Mundichak', x: 735, y: 558, tone: 'green', pillW: 92 },
+    { id: 'barari', label: 'Barari', x: 1296, y: 238, tone: 'green', pillW: 66 },
+    { id: 'zero-mile', label: 'Zero Mile', x: 1152, y: 286, tone: 'gold', pillW: 84 },
+    { id: 'sabour', label: 'Sabour', x: 1412, y: 392, tone: 'green', pillW: 72 },
+    { id: 'adampur', label: 'Adampur', x: 706, y: 248, tone: 'gold', pillW: 84 },
+    { id: 'tilkamanjhi', label: 'Tilkamanjhi', x: 716, y: 368, tone: 'green', pillW: 96 },
+    { id: 'mundichak', label: 'Mundichak', x: 705, y: 538, tone: 'green', pillW: 92 },
     { id: 'jicho-bypass', label: 'Jicho Bypass', x: 1138, y: 494, tone: 'gold', pillW: 102 },
-    { id: 'jagdishpur', label: 'Jagdishpur', x: 962, y: 596, tone: 'green', pillW: 94 },
+    { id: 'jagdishpur', label: 'Jagdishpur', x: 962, y: 592, tone: 'green', pillW: 94 },
   ];
 
   return (
@@ -66,11 +66,11 @@ export const HeroIsometricGraphic: React.FC<{
       <g className="pointer-events-none select-none">
         {/* Ganga River label angled cleanly inside the blue water */}
         <text
-          x="1365"
-          y="174"
-          transform="rotate(26 1365 174)"
+          x="1355"
+          y="156"
+          transform="rotate(26 1355 156)"
           fill="#FFFFFF"
-          fillOpacity="0.95"
+          fillOpacity="0.96"
           fontSize="17"
           fontWeight="700"
           letterSpacing="0.06em"
@@ -178,7 +178,8 @@ export const HeroIsometricGraphic: React.FC<{
                 height="31"
                 rx="15.5"
                 fill="#FFFFFF"
-                stroke="#E6ECEF"
+                fillOpacity="0.84"
+                stroke="#FFFFFF"
                 strokeWidth="1.4"
               />
               <circle cx="15.5" cy="15.5" r="8.5" fill={pinColor} />

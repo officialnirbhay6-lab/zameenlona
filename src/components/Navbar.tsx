@@ -28,7 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onNavigate }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#E6ECEF] bg-[#FAFAF7]/94 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-white/80 bg-[#FAFAF7]/78 backdrop-blur-2xl ring-1 ring-[#E6ECEF]/70">
         <div className="mx-auto flex h-[70px] max-w-[1320px] items-center justify-between px-4 md:px-8">
           {/* Logo */}
           <button
@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onNavigate }) => {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`text-[13px] font-black transition-colors cursor-pointer ${
+                  className={`text-[14px] font-extrabold tracking-tight transition-colors cursor-pointer ${
                     isActive
                       ? 'text-[#BC831D]'
                       : 'text-[#0E1B2A] hover:text-[#0D331E]'

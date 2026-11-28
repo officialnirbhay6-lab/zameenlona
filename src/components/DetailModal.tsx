@@ -42,7 +42,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
         onClick={onClose}
       />
 
-      <div className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[20px] border border-[#E6ECEF] bg-white shadow-2xl">
+      <div className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[22px] border border-white/85 bg-white/88 backdrop-blur-2xl ring-1 ring-[#E6ECEF] shadow-2xl">
         <button
           type="button"
           onClick={onClose}

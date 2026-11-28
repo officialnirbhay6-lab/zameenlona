@@ -6,37 +6,37 @@ const PILLARS = [
   {
     icon: ShieldCheck,
     title: '100% Verified',
-    subtitle: 'Khatiyan, Jamabandi & kagaz pakka check',
+    subtitle: 'Khatiyan & kagaz verified',
   },
   {
     icon: Scale,
     title: 'Safe Deal',
-    subtitle: 'Saaf rate, bina kisi hidden charge ke',
+    subtitle: 'Zero hidden charges',
   },
   {
     icon: BarChart3,
     title: 'Growth Insights',
-    subtitle: 'Har area ka sahi rate aur future scope',
+    subtitle: 'Sahi rate aur scope',
   },
   {
     icon: Users,
     title: 'Local Advisors',
-    subtitle: 'Bhagalpur ke experts har kadam par saath',
+    subtitle: 'Har kadam par saath',
   },
   {
     icon: Landmark,
     title: 'Bhagalpur Focus',
-    subtitle: '8 prime corridors mein trusted coverage',
+    subtitle: '8 prime city corridors',
   },
 ];
 
 export const WhyZameenlonaSection: React.FC = () => {
   return (
     <section className="mt-8">
-      <div className="overflow-hidden rounded-[18px] border border-[#E6ECEF] bg-white shadow-[0_12px_38px_rgba(6,31,51,0.04)]">
+      <div className="overflow-hidden rounded-[20px] border border-white/85 bg-white/74 backdrop-blur-xl ring-1 ring-[#E6ECEF]/80 shadow-[0_14px_40px_rgba(13,51,30,0.06)]">
         <div className="grid grid-cols-1 lg:grid-cols-[235px_repeat(5,1fr)] divide-y lg:divide-y-0 lg:divide-x divide-[#E6ECEF]">
           {/* Left Intro Cell */}
-          <div className="flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-2 px-5 py-4 lg:min-h-[124px] bg-[#FAFAF7]/50">
+          <div className="flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-2 px-5 py-4 lg:min-h-[128px] bg-[#FAFAF7]/50">
             <h2 className="text-[22px] lg:text-[24px] font-extrabold tracking-tight text-[#0E1B2A]">
               Zameenlona hi kyun?
             </h2>
@@ -49,11 +49,11 @@ export const WhyZameenlonaSection: React.FC = () => {
             return (
               <div
                 key={pillar.title}
-                className="flex flex-col items-center justify-center px-4 py-4 text-center lg:min-h-[124px]"
+                className="flex flex-col items-center justify-center px-4 py-4 text-center lg:min-h-[128px]"
               >
                 <Icon className="h-6 w-6 text-[#0D331E]" />
-                <h3 className="mt-2 text-[12px] font-bold text-[#0E1B2A]">{pillar.title}</h3>
-                <p className="mt-1 text-[11px] leading-[1.35] text-[#667586]">
+                <h3 className="mt-2.5 text-[14px] font-bold text-[#0E1B2A]">{pillar.title}</h3>
+                <p className="mt-1 text-[12.5px] leading-[1.35] text-[#667586]">
                   {pillar.subtitle}
                 </p>
               </div>

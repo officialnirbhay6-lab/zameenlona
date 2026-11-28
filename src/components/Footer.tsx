@@ -12,14 +12,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     <button
       type="button"
       onClick={() => onNavigate(tab)}
-      className="text-left text-xs font-medium text-[#667586] transition-colors hover:text-[#0D331E] cursor-pointer"
+      className="text-left text-[13px] font-medium text-[#667586] transition-colors hover:text-[#0D331E] cursor-pointer"
     >
       {label}
     </button>
   );
 
   return (
-    <footer className="border-t border-[#E6ECEF] bg-white">
+    <footer className="relative z-[1] border-t border-white/80 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto max-w-[1180px] px-4 py-8 md:px-6">
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-[1.45fr_repeat(5,1fr)]">
           {/* Brand Column */}
@@ -36,21 +36,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="h-11 w-auto object-contain mix-blend-multiply"
               />
             </button>
-            <p className="mt-2.5 text-xs font-semibold text-[#0D331E]">
+            <p className="mt-2.5 text-[13px] font-bold text-[#0D331E]">
               Zameenlona — Apni Zameen. Apna Future.
             </p>
-            <p className="mt-1 text-[11px] text-[#667586]">
-              Bhagalpur’s trusted plot &amp; land advisory — Tilkamanjhi, Adampur, Barari, Zero
-              Mile, Jicho Bypass, Mundichak, Sabour &amp; Jagdishpur.
+            <p className="mt-1 text-[12.5px] text-[#667586]">
+              Bhagalpur ka trusted verified plot &amp; land platform.
             </p>
             <a
               href={PHONE_HREF}
-              className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#0D331E] hover:text-[#BC831D]"
+              className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-bold text-[#0D331E] hover:text-[#BC831D]"
             >
               <PhoneCall className="h-3.5 w-3.5" />
               <span>{PHONE_DISPLAY}</span>
             </a>
-            <p className="mt-2.5 text-[11px] text-[#667586]">
+            <p className="mt-2.5 text-[12px] text-[#667586]">
               © 2026 Zameenlona. All rights reserved.
             </p>
           </div>

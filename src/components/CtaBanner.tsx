@@ -5,19 +5,18 @@ import { buildWhatsAppLink } from '../data/bhagalpurData';
 
 export const CtaBanner: React.FC = () => {
   return (
-    <section className="mt-6 rounded-[16px] bg-[#F8EFE0] shadow-[0_12px_38px_rgba(6,31,51,0.05)] border border-[#EBDCC4]">
+    <section className="mt-6 rounded-[20px] bg-[#F8EFE0]/82 backdrop-blur-xl shadow-[0_16px_42px_rgba(13,51,30,0.07)] border border-white/80 ring-1 ring-[#EBDCC4]">
       <div className="grid min-h-[98px] grid-cols-1 items-center gap-4 px-5 py-4 md:grid-cols-[250px_1fr_auto]">
         <div className="hidden md:flex items-center justify-center">
           <CtaPlotCityIllustration />
         </div>
 
         <div>
-          <h2 className="text-[21px] md:text-[23px] font-extrabold tracking-tight text-[#0E1B2A]">
+          <h2 className="text-[22px] md:text-[24px] font-extrabold tracking-tight text-[#0E1B2A]">
             Sahi Bhagalpur plot lene ke liye taiyaar hain?
           </h2>
-          <p className="mt-1 text-[13px] md:text-[14px] text-[#445465]">
-            Hamare Bhagalpur advisors se WhatsApp par baat karein — site visit aur verified layout
-            ke liye.
+          <p className="mt-1 text-[14px] md:text-[15px] text-[#445465]">
+            WhatsApp par hamare local advisors se site visit aur verified layouts lein.
           </p>
         </div>
 

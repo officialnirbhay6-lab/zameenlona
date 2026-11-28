@@ -93,10 +93,20 @@ export function App() {
   const homeProjects = hasActiveFilter ? filteredProjects : filteredProjects.slice(0, 4);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#0E1B2A]">
+    <div className="relative min-h-screen flex flex-col overflow-x-hidden bg-[#FAFAF7] text-[#0E1B2A]">
+      {/* Subtle Ambient Soft-Blur Orbs for Frosted Glassmorphism Depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute top-[38%] -left-24 h-96 w-96 rounded-full bg-[#CFE4D5]/45 blur-3xl" />
+        <div className="absolute top-[55%] right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-[#F5E4C6]/45 blur-3xl" />
+        <div className="absolute bottom-[8%] left-[25%] h-80 w-80 rounded-full bg-[#DCECE1]/40 blur-3xl" />
+      </div>
+
       <Navbar activeTab={activeTab} onNavigate={navigateTo} />
 
-      <main className="flex-1">
+      <main className="relative z-[1] flex-1">
         {activeTab === 'home' && (
           <>
             <HeroSection

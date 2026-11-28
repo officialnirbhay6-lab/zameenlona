@@ -51,12 +51,11 @@ export const CompareAreasSection: React.FC<CompareAreasSectionProps> = ({
     >
       {/* Left Intro */}
       <div className="pt-1">
-        <h2 className="text-[24px] font-extrabold tracking-tight text-[#0E1B2A]">
+        <h2 className="text-[25px] font-extrabold tracking-tight text-[#0E1B2A]">
           Areas Compare Karein
         </h2>
-        <p className="mt-2 text-xs leading-relaxed text-[#667586]">
-          Bhagalpur ke 8 prime areas ka rate (720 sq.ft/Katha), growth aur connectivity ek saath
-          compare karein.
+        <p className="mt-2 text-[13px] leading-relaxed text-[#667586]">
+          Rate (720 sq.ft/Katha), growth aur connectivity side-by-side dekhein.
         </p>
 
         {/* Corridor Toggle Pills */}
@@ -64,7 +63,7 @@ export const CompareAreasSection: React.FC<CompareAreasSectionProps> = ({
           <button
             type="button"
             onClick={() => setGroup('growth')}
-            className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors cursor-pointer ${
+            className={`rounded-full px-3 py-1.5 text-[11.5px] font-bold transition-colors cursor-pointer ${
               group === 'growth'
                 ? 'bg-[#0D331E] text-white'
                 : 'border border-[#E6ECEF] bg-white text-[#4E5C6A] hover:text-[#0E1B2A]'
@@ -75,7 +74,7 @@ export const CompareAreasSection: React.FC<CompareAreasSectionProps> = ({
           <button
             type="button"
             onClick={() => setGroup('core')}
-            className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors cursor-pointer ${
+            className={`rounded-full px-3 py-1.5 text-[11.5px] font-bold transition-colors cursor-pointer ${
               group === 'core'
                 ? 'bg-[#0D331E] text-white'
                 : 'border border-[#E6ECEF] bg-white text-[#4E5C6A] hover:text-[#0E1B2A]'
@@ -86,7 +85,7 @@ export const CompareAreasSection: React.FC<CompareAreasSectionProps> = ({
           <button
             type="button"
             onClick={() => setGroup('all')}
-            className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors cursor-pointer ${
+            className={`rounded-full px-3 py-1.5 text-[11.5px] font-bold transition-colors cursor-pointer ${
               group === 'all'
                 ? 'bg-[#BC831D] text-white'
                 : 'border border-[#E6ECEF] bg-white text-[#4E5C6A] hover:text-[#0E1B2A]'
@@ -100,7 +99,7 @@ export const CompareAreasSection: React.FC<CompareAreasSectionProps> = ({
           <button
             type="button"
             onClick={onFullCompareClick}
-            className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-[7px] bg-[#0D331E] px-4 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#082314] cursor-pointer"
+            className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[#0D331E] px-4 text-[13px] font-bold text-white shadow-xs transition-colors hover:bg-[#082314] cursor-pointer"
           >
             <span>Sabhi 8 Areas Compare Karein</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -109,9 +108,9 @@ export const CompareAreasSection: React.FC<CompareAreasSectionProps> = ({
       </div>
 
       {/* Right Comparison Table Card */}
-      <div className="overflow-hidden rounded-[16px] border border-[#E6ECEF] bg-white shadow-[0_10px_32px_rgba(6,31,51,0.04)]">
+      <div className="overflow-hidden rounded-[20px] border border-white/85 bg-white/75 backdrop-blur-xl ring-1 ring-[#E6ECEF]/80 shadow-[0_14px_40px_rgba(13,51,30,0.06)]">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left text-[11px]">
+          <table className="w-full min-w-[760px] border-collapse text-left text-[12.5px]">
             <thead>
               <tr className="border-b border-[#E6ECEF] bg-[#FAFAF7]/70 text-[#0E1B2A]">
                 <th className="w-[180px] px-4 py-3 font-extrabold">Factor</th>
