@@ -18,19 +18,19 @@ export const HeroIsometricGraphic: React.FC<{
     tone: 'green' | 'gold';
     pillW: number;
   }[] = [
-    { id: 'barari', label: 'Barari', x: 1225, y: 148, tone: 'green', pillW: 66 },
+    { id: 'barari', label: 'Barari', x: 1236, y: 186, tone: 'green', pillW: 66 },
     { id: 'zero-mile', label: 'Zero Mile', x: 1155, y: 274, tone: 'gold', pillW: 84 },
     { id: 'sabour', label: 'Sabour', x: 1388, y: 392, tone: 'green', pillW: 72 },
     { id: 'adampur', label: 'Adampur', x: 825, y: 180, tone: 'gold', pillW: 84 },
     { id: 'tilkamanjhi', label: 'Tilkamanjhi', x: 668, y: 355, tone: 'green', pillW: 96 },
     { id: 'mundichak', label: 'Mundichak', x: 735, y: 558, tone: 'green', pillW: 92 },
     { id: 'jicho-bypass', label: 'Jicho Bypass', x: 1138, y: 494, tone: 'gold', pillW: 102 },
-    { id: 'jagdishpur', label: 'Jagdishpur', x: 962, y: 628, tone: 'green', pillW: 94 },
+    { id: 'jagdishpur', label: 'Jagdishpur', x: 962, y: 596, tone: 'green', pillW: 94 },
   ];
 
   return (
     <svg
-      viewBox={mobileCrop ? '610 100 940 620' : '0 0 1600 900'}
+      viewBox={mobileCrop ? '600 10 980 700' : '0 0 1600 900'}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio={mobileCrop ? 'xMidYMid slice' : 'xMaxYMid slice'}
@@ -61,6 +61,96 @@ export const HeroIsometricGraphic: React.FC<{
 
       {!mobileCrop && <rect width="680" height="900" fill="url(#heroLeftBlend)" />}
       {!mobileCrop && <rect y="735" width="1600" height="165" fill="url(#heroBottomBlend)" />}
+
+      {/* Ganga River & Vikramshila Setu Labels */}
+      <g className="pointer-events-none select-none">
+        {/* Ganga River label angled cleanly inside the blue water */}
+        <text
+          x="1365"
+          y="174"
+          transform="rotate(26 1365 174)"
+          fill="#FFFFFF"
+          fillOpacity="0.95"
+          fontSize="17"
+          fontWeight="700"
+          letterSpacing="0.06em"
+          fontFamily="Inter, system-ui, sans-serif"
+          style={{ filter: 'drop-shadow(0 1px 2px rgba(13,51,30,0.35))' }}
+        >
+          Ganga River
+        </text>
+
+        {/* Vikramshila Setu label cleanly on the bridge span */}
+        <g transform="translate(1134, 62)">
+          <rect
+            x="0"
+            y="2"
+            width="142"
+            height="27"
+            rx="13.5"
+            fill="#0D331E"
+            fillOpacity="0.14"
+          />
+          <rect
+            x="0"
+            y="0"
+            width="142"
+            height="26"
+            rx="13"
+            fill="#0D331E"
+            fillOpacity="0.92"
+            stroke="#D8B77B"
+            strokeWidth="1.2"
+          />
+          <text
+            x="71"
+            y="17"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="12"
+            fontWeight="700"
+            letterSpacing="0.02em"
+            fontFamily="Inter, system-ui, sans-serif"
+          >
+            Vikramshila Setu
+          </text>
+        </g>
+
+        {/* Naugachhia label on the land across the Ganga & bridge */}
+        <g transform="translate(1395, 36)">
+          <rect
+            x="0"
+            y="2"
+            width="112"
+            height="27"
+            rx="13.5"
+            fill="#0D331E"
+            fillOpacity="0.1"
+          />
+          <rect
+            x="0"
+            y="0"
+            width="112"
+            height="26"
+            rx="13"
+            fill="#FFFFFF"
+            fillOpacity="0.94"
+            stroke="#E6ECEF"
+            strokeWidth="1.2"
+          />
+          <circle cx="13.5" cy="13" r="4.5" fill="#0D331E" />
+          <text
+            x="24"
+            y="17"
+            fill="#0E1B2A"
+            fontSize="12.5"
+            fontWeight="700"
+            fontFamily="Inter, system-ui, sans-serif"
+          >
+            Naugachhia
+          </text>
+        </g>
+      </g>
 
       <g>
         {pins.map((pin) => {
