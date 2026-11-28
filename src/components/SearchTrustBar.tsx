@@ -29,7 +29,7 @@ const BUDGET_LABELS: Record<SearchFilterState['budget'], string> = {
 };
 
 const SIZE_LABELS: Record<SearchFilterState['size'], string> = {
-  all: 'Koi bhi Size',
+  all: 'Size',
   'up-to-720': '720 sq. ft. tak (1 Katha)',
   '720-1080': '720 – 1,080 sq. ft. (1–1.5 Katha)',
   '1080-plus': '1,080+ sq. ft. (1.5+ Katha)',

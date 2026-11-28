@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { AreaId } from '../types/realEstate';
-import { HeroIsometricGraphic } from './Illustrations';
+import { HeroIsometricGraphic } from './HeroIsometricGraphic';
 
 interface HeroSectionProps {
   onSelectAreaById?: (id: AreaId) => void;
@@ -10,21 +10,8 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectAreaById }) => {
   return (
     <section className="zl-hero">
-      {/* Desktop & Tablet: Subtle Bhagalpur Map Image Backdrop + Crisp Minimal Isometric Buildings & Trees */}
+      {/* Desktop & Tablet: Studio-Grade Static 3D Isometric Bhagalpur Land-Plot Map */}
       <div className="zl-hero-cover hidden lg:block">
-        {/* Softly blended uploaded Bhagalpur map image */}
-        <img
-          src="/images/bhagalpur-hero-map.jpg"
-          alt="Bhagalpur corridors aerial map backdrop"
-          className="absolute inset-0 h-full w-full object-cover object-right-top opacity-[0.16] blur-[1.5px] pointer-events-none select-none"
-          style={{
-            WebkitMaskImage:
-              'radial-gradient(ellipse 75% 85% at 74% 44%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.4) 62%, rgba(0,0,0,0) 88%)',
-            maskImage:
-              'radial-gradient(ellipse 75% 85% at 74% 44%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.4) 62%, rgba(0,0,0,0) 88%)',
-          }}
-        />
-        {/* Crisp Isometric Buildings, Trees, Horizon & Interactive Pins */}
         <HeroIsometricGraphic onSelectAreaById={onSelectAreaById} />
       </div>
 
@@ -70,15 +57,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectAreaById }) =>
         </div>
       </div>
 
-      {/* Mobile Minimal Isometric Graphic + Subtle Map Image */}
+      {/* Mobile: Clean Framed 3D Isometric Land-Plot Map */}
       <div className="lg:hidden relative z-[4] px-2 pb-16">
-        <div className="relative h-[230px] w-full overflow-hidden rounded-2xl">
-          <img
-            src="/images/bhagalpur-hero-map.jpg"
-            alt="Bhagalpur corridors map"
-            className="absolute inset-0 h-full w-full object-cover opacity-[0.16] blur-[1.5px] pointer-events-none"
-          />
-          <HeroIsometricGraphic onSelectAreaById={onSelectAreaById} />
+        <div className="h-[240px] w-full overflow-hidden rounded-2xl">
+          <HeroIsometricGraphic onSelectAreaById={onSelectAreaById} mobileCrop />
         </div>
       </div>
     </section>
