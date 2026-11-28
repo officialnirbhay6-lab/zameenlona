@@ -480,3 +480,292 @@ export const CtaPlotCityIllustration: React.FC = () => (
     <circle cx="182" cy="55" r="6" fill="#357A52" />
   </svg>
 );
+
+/**
+ * Minimal Isometric Bhagalpur Hero Graphic — seamlessly integrates into #FAFAF7
+ * in the exact spirit of zameenlo.in's isometric grid map, tailored to Bhagalpur's
+ * 8 corridors + River Ganges & Vikramshila Setu.
+ */
+export const HeroIsometricGraphic: React.FC<{
+  onSelectAreaById?: (id: AreaId) => void;
+}> = ({ onSelectAreaById }) => {
+  const pins: {
+    id: AreaId;
+    label: string;
+    x: number;
+    y: number;
+    tone: 'green' | 'gold';
+    pillW: number;
+  }[] = [
+    { id: 'barari', label: 'Barari', x: 780, y: 112, tone: 'green', pillW: 66 },
+    { id: 'zero-mile', label: 'Zero Mile', x: 855, y: 206, tone: 'gold', pillW: 82 },
+    { id: 'sabour', label: 'Sabour', x: 965, y: 266, tone: 'green', pillW: 72 },
+    { id: 'tilkamanjhi', label: 'Tilkamanjhi', x: 642, y: 246, tone: 'green', pillW: 96 },
+    { id: 'adampur', label: 'Adampur', x: 586, y: 174, tone: 'gold', pillW: 84 },
+    { id: 'mundichak', label: 'Mundichak', x: 576, y: 314, tone: 'green', pillW: 92 },
+    { id: 'jicho-bypass', label: 'Jicho Bypass', x: 786, y: 328, tone: 'gold', pillW: 102 },
+    { id: 'jagdishpur', label: 'Jagdishpur', x: 662, y: 382, tone: 'green', pillW: 94 },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 1120 560"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMaxYMid slice"
+      className="w-full h-full select-none"
+      aria-label="Minimal isometric map of Bhagalpur corridors"
+    >
+      <defs>
+        <radialGradient id="heroWarmGlow" cx="72%" cy="32%" r="48%">
+          <stop offset="0%" stopColor="#F5E9D3" stopOpacity="0.85" />
+          <stop offset="65%" stopColor="#FAFAF7" stopOpacity="0.2" />
+          <stop offset="100%" stopColor="#FAFAF7" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="gangaGrad" x1="650" y1="0" x2="1080" y2="280" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#AED4E6" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#8BBFD8" stopOpacity="0.7" />
+        </linearGradient>
+        <linearGradient id="leftFade" x1="0" y1="0" x2="575" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FAFAF7" stopOpacity="1" />
+          <stop offset="72%" stopColor="#FAFAF7" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#FAFAF7" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="bottomFade" x1="0" y1="410" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FAFAF7" stopOpacity="0" />
+          <stop offset="100%" stopColor="#FAFAF7" stopOpacity="1" />
+        </linearGradient>
+      </defs>
+
+      <rect width="1120" height="560" fill="#FAFAF7" />
+      <rect width="1120" height="560" fill="url(#heroWarmGlow)" />
+
+      {/* Subtle Distant Bhagalpur Skyline Silhouette (left-center behind horizon) */}
+      <g opacity="0.16" fill="#5D7C6C">
+        <rect x="295" y="346" width="16" height="44" rx="1" />
+        <rect x="316" y="330" width="22" height="60" rx="1" />
+        <rect x="344" y="352" width="18" height="38" rx="1" />
+        <rect x="368" y="338" width="24" height="52" rx="1" />
+        <rect x="398" y="356" width="16" height="34" rx="1" />
+      </g>
+
+      {/* Isometric Land Grid (right 65% of canvas) */}
+      <g>
+        {/* Soft Isometric Grid Roads (diagonal NE-SW & NW-SE) */}
+        <g stroke="#EBE7DB" strokeWidth="1.6">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+            <line
+              key={`nw-${i}`}
+              x1={320 + i * 78}
+              y1={490}
+              x2={640 + i * 78}
+              y2={40}
+            />
+          ))}
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <line
+              key={`ne-${i}`}
+              x1={300}
+              y1={120 + i * 56}
+              x2={1140}
+              y2={270 + i * 56}
+            />
+          ))}
+        </g>
+
+        {/* Pastel Isometric Land Parcels */}
+        <polygon points="505,190 595,165 655,212 565,238" fill="#E6EFE7" />
+        <polygon points="575,244 665,218 728,266 638,294" fill="#DCE9DF" />
+        <polygon points="650,300 742,272 805,320 712,348" fill="#F2EBDC" />
+        <polygon points="755,216 845,190 912,238 822,265" fill="#E2EDE5" />
+        <polygon points="846,272 938,244 1005,292 912,320" fill="#DDEADF" />
+        <polygon points="440,295 530,268 592,315 502,342" fill="#EAEFE4" />
+        <polygon points="538,365 630,338 696,386 604,414" fill="#E4EDE4" />
+
+        {/* Main Highway Corridors (NH-33 / Bypass / Sabour Rd) */}
+        <path
+          d="M360 398 C520 335, 700 282, 1110 250"
+          stroke="#FFFFFF"
+          strokeWidth="14"
+          strokeLinecap="round"
+        />
+        <path
+          d="M360 398 C520 335, 700 282, 1110 250"
+          stroke="#D7D2C3"
+          strokeWidth="1.4"
+          strokeDasharray="7 6"
+        />
+        <path
+          d="M665 460 C725 360, 795 255, 868 110"
+          stroke="#FFFFFF"
+          strokeWidth="12"
+          strokeLinecap="round"
+        />
+        <path
+          d="M445 252 C565 292, 680 342, 855 435"
+          stroke="#FFFFFF"
+          strokeWidth="10"
+          strokeLinecap="round"
+        />
+
+        {/* River Ganges + Vikramshila Setu (upper-right) */}
+        <path
+          d="M715 -10 C775 78, 865 142, 1135 205 L1135 128 C915 72, 845 32, 795 -10 Z"
+          fill="url(#gangaGrad)"
+        />
+        <path
+          d="M845 78 Q915 95 975 112"
+          stroke="#FFFFFF"
+          strokeOpacity="0.65"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        {/* Vikramshila Setu Bridge */}
+        <path d="M842 128 L912 36" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
+        <path d="M842 128 L912 36" stroke="#0D331E" strokeOpacity="0.35" strokeWidth="1.2" />
+        {[0.25, 0.5, 0.75].map((t, idx) => (
+          <circle
+            key={idx}
+            cx={842 + (912 - 842) * t}
+            cy={128 + (36 - 128) * t}
+            r="2.2"
+            fill="#BC831D"
+          />
+        ))}
+
+        {/* Isometric Architectural Towers & Villas (Minimal Clean Blocks) */}
+        {/* Zero Mile Commercial Hub */}
+        <g transform="translate(796, 152)">
+          <polygon points="0,28 22,18 44,28 22,38" fill="#0D331E" />
+          <polygon points="0,28 22,38 22,86 0,76" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.18" />
+          <polygon points="44,28 22,38 22,86 44,76" fill="#DCE6E0" stroke="#0D331E" strokeOpacity="0.18" />
+          <rect x="6" y="42" width="10" height="4" fill="#BC831D" fillOpacity="0.7" />
+          <rect x="6" y="52" width="10" height="4" fill="#0D331E" fillOpacity="0.2" />
+          <rect x="6" y="62" width="10" height="4" fill="#0D331E" fillOpacity="0.2" />
+        </g>
+
+        {/* Tilkamanjhi Civic Hub */}
+        <g transform="translate(598, 198)">
+          <polygon points="0,18 18,10 36,18 18,26" fill="#BC831D" />
+          <polygon points="0,18 18,26 18,56 0,48" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.18" />
+          <polygon points="36,18 18,26 18,56 36,48" fill="#E3ECE6" stroke="#0D331E" strokeOpacity="0.18" />
+        </g>
+
+        {/* Sabour Campus Block */}
+        <g transform="translate(918, 232)">
+          <polygon points="0,14 20,6 40,14 20,22" fill="#0D331E" />
+          <polygon points="0,14 20,22 20,44 0,36" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.18" />
+          <polygon points="40,14 20,22 20,44 40,36" fill="#DCE7DF" stroke="#0D331E" strokeOpacity="0.18" />
+        </g>
+
+        {/* Jicho Bypass Colony Villas */}
+        <g transform="translate(744, 294)">
+          <polygon points="0,14 15,6 30,14 15,22" fill="#0D331E" />
+          <polygon points="0,14 15,22 15,38 0,30" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.18" />
+          <polygon points="30,14 15,22 15,38 30,30" fill="#E8EFEA" stroke="#0D331E" strokeOpacity="0.18" />
+        </g>
+        <g transform="translate(784, 310)">
+          <polygon points="0,12 13,5 26,12 13,19" fill="#BC831D" />
+          <polygon points="0,12 13,19 13,33 0,26" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.18" />
+          <polygon points="26,12 13,19 13,33 26,26" fill="#E8EFEA" stroke="#0D331E" strokeOpacity="0.18" />
+        </g>
+
+        {/* Adampur / Mundichak Residences */}
+        <g transform="translate(504, 152)">
+          <polygon points="0,14 15,7 30,14 15,21" fill="#0D331E" />
+          <polygon points="0,14 15,21 15,40 0,33" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.18" />
+          <polygon points="30,14 15,21 15,40 30,33" fill="#E2EAE5" stroke="#0D331E" strokeOpacity="0.18" />
+        </g>
+
+        {/* Minimal Trees Scattered Across Corridors */}
+        {[
+          [534, 224],
+          [682, 232],
+          [748, 258],
+          [876, 292],
+          [662, 344],
+          [570, 368],
+          [948, 304],
+          [854, 180],
+        ].map(([cx, cy], idx) => (
+          <g key={idx}>
+            <ellipse cx={cx} cy={cy + 6} rx="7" ry="3" fill="#0D331E" fillOpacity="0.1" />
+            <circle cx={cx} cy={cy} r="6.5" fill="#2A6D47" />
+            <circle cx={cx + 3} cy={cy - 2} r="4.5" fill="#3B855B" />
+          </g>
+        ))}
+
+        {/* Soft Rolling Green Foreground Hill (matching zameenlo.in's bottom horizon trees) */}
+        <path
+          d="M220 438 C360 392, 510 404, 650 442 C790 478, 940 420, 1120 448 L1120 560 L220 560 Z"
+          fill="#DCE8DE"
+          fillOpacity="0.72"
+        />
+        {[
+          [428, 412, 13],
+          [452, 418, 10],
+          [486, 405, 16],
+          [512, 414, 11],
+          [564, 420, 14],
+          [604, 428, 11],
+        ].map(([cx, cy, r], idx) => (
+          <circle key={idx} cx={cx} cy={cy} r={r} fill="#508962" fillOpacity="0.65" />
+        ))}
+      </g>
+
+      {/* Left & Bottom Seamless Cream Fades into #FAFAF7 */}
+      <rect width="575" height="560" fill="url(#leftFade)" />
+      <rect y="410" width="1120" height="150" fill="url(#bottomFade)" />
+
+      {/* Interactive Minimal Location Pins for all 8 Bhagalpur Areas */}
+      <g>
+        {pins.map((pin) => {
+          const pinColor = pin.tone === 'gold' ? '#BC831D' : '#0D331E';
+          return (
+            <g
+              key={pin.id}
+              transform={`translate(${pin.x}, ${pin.y})`}
+              onClick={() => onSelectAreaById?.(pin.id)}
+              className={onSelectAreaById ? 'cursor-pointer group' : ''}
+            >
+              {/* Soft Shadow */}
+              <rect
+                x="0"
+                y="2"
+                width={pin.pillW + 24}
+                height="28"
+                rx="14"
+                fill="#0D331E"
+                fillOpacity="0.09"
+              />
+              {/* Pill Badge */}
+              <rect
+                x="0"
+                y="0"
+                width={pin.pillW + 24}
+                height="27"
+                rx="13.5"
+                fill="#FFFFFF"
+                stroke="#E6ECEF"
+                strokeWidth="1.2"
+              />
+              {/* Pin Circle */}
+              <circle cx="13.5" cy="13.5" r="7.5" fill={pinColor} />
+              <circle cx="13.5" cy="13.5" r="2.6" fill="#FFFFFF" />
+              <text
+                x="26"
+                y="17.5"
+                fill="#0E1B2A"
+                fontSize="11.5"
+                fontWeight="700"
+                fontFamily="Inter, system-ui, sans-serif"
+              >
+                {pin.label}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+};

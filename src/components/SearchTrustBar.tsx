@@ -59,27 +59,27 @@ export const SearchTrustBar: React.FC<SearchTrustBarProps> = ({
       : BHAGALPUR_AREAS.find((a) => a.id === filters.area)?.name ?? 'Area Chunein';
 
   return (
-    <section className="relative z-[8] mx-auto -mt-[42px] md:-mt-[64px] max-w-[1260px] px-4 md:px-8">
+    <section className="relative z-[10] mx-auto -mt-[64px] md:-mt-[106px] max-w-[1280px] px-4 md:px-8">
       <div
         ref={wrapperRef}
-        className="rounded-[18px] border border-[#E6ECEF] bg-white shadow-[0_18px_50px_rgba(6,31,51,0.08)]"
+        className="rounded-[20px] border border-[#E6ECEF] bg-white shadow-[0_22px_60px_rgba(6,31,51,0.1)]"
       >
-        {/* Top Row: 4 Filters + Search CTA */}
-        <div className="grid min-h-[82px] grid-cols-1 md:grid-cols-[1fr_1fr_1fr_1fr_210px] divide-y md:divide-y-0 md:divide-x divide-[#E6ECEF]">
+        {/* Top Row: 4 Enlarged Filters + Larger Search CTA */}
+        <div className="grid min-h-[96px] grid-cols-1 md:grid-cols-[1.05fr_1fr_1fr_1fr_230px] divide-y md:divide-y-0 md:divide-x divide-[#E6ECEF]">
           {/* Location Dropdown */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'area' ? null : 'area')}
-              className="flex h-full w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FAFAF7] rounded-t-[18px] md:rounded-l-[18px] md:rounded-tr-none cursor-pointer"
+              className="flex h-full w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-[#FAFAF7] rounded-t-[20px] md:rounded-l-[20px] md:rounded-tr-none cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <Search className="h-[18px] w-[18px] shrink-0 text-[#0D331E]" />
+              <div className="flex items-center gap-3.5 min-w-0">
+                <Search className="h-5 w-5 shrink-0 text-[#0D331E]" />
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-wide text-[#667586]">
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-[#667586]">
                     Location
                   </div>
-                  <div className="truncate text-[12px] font-semibold text-[#0E1B2A]">
+                  <div className="truncate text-[13.5px] font-semibold text-[#0E1B2A]">
                     {selectedAreaLabel}
                   </div>
                 </div>
@@ -139,15 +139,15 @@ export const SearchTrustBar: React.FC<SearchTrustBarProps> = ({
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'budget' ? null : 'budget')}
-              className="flex h-full w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FAFAF7] cursor-pointer"
+              className="flex h-full w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-[#FAFAF7] cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <WalletCards className="h-[18px] w-[18px] shrink-0 text-[#0D331E]" />
+              <div className="flex items-center gap-3.5 min-w-0">
+                <WalletCards className="h-5 w-5 shrink-0 text-[#0D331E]" />
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-wide text-[#667586]">
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-[#667586]">
                     Budget
                   </div>
-                  <div className="truncate text-[12px] font-semibold text-[#0E1B2A]">
+                  <div className="truncate text-[13.5px] font-semibold text-[#0E1B2A]">
                     {BUDGET_LABELS[filters.budget]}
                   </div>
                 </div>
@@ -183,15 +183,15 @@ export const SearchTrustBar: React.FC<SearchTrustBarProps> = ({
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'size' ? null : 'size')}
-              className="flex h-full w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FAFAF7] cursor-pointer"
+              className="flex h-full w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-[#FAFAF7] cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <Ruler className="h-[18px] w-[18px] shrink-0 text-[#0D331E]" />
+              <div className="flex items-center gap-3.5 min-w-0">
+                <Ruler className="h-5 w-5 shrink-0 text-[#0D331E]" />
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-wide text-[#667586]">
-                    Plot Size (720 sq.ft/Katha)
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-[#667586]">
+                    Plot Size
                   </div>
-                  <div className="truncate text-[12px] font-semibold text-[#0E1B2A]">
+                  <div className="truncate text-[13.5px] font-semibold text-[#0E1B2A]">
                     {SIZE_LABELS[filters.size]}
                   </div>
                 </div>
@@ -227,15 +227,15 @@ export const SearchTrustBar: React.FC<SearchTrustBarProps> = ({
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'verified' ? null : 'verified')}
-              className="flex h-full w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FAFAF7] cursor-pointer"
+              className="flex h-full w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-[#FAFAF7] cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <ShieldCheck className="h-[18px] w-[18px] shrink-0 text-[#0D331E]" />
+              <div className="flex items-center gap-3.5 min-w-0">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-[#0D331E]" />
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-wide text-[#667586]">
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-[#667586]">
                     Verification
                   </div>
-                  <div className="truncate text-[12px] font-semibold text-[#0E1B2A]">
+                  <div className="truncate text-[13.5px] font-semibold text-[#0E1B2A]">
                     {filters.verifiedOnly ? 'Verified Projects' : 'Sabhi Listings'}
                   </div>
                 </div>
@@ -278,52 +278,52 @@ export const SearchTrustBar: React.FC<SearchTrustBarProps> = ({
           </div>
 
           {/* Search CTA */}
-          <div className="p-3 flex items-center">
+          <div className="p-3.5 flex items-center">
             <button
               type="button"
               onClick={() => {
                 setOpenMenu(null);
                 onSearchSubmit();
               }}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#0D331E] text-sm font-bold text-white shadow-[0_12px_30px_rgba(13,51,30,0.18)] transition-colors hover:bg-[#082314] cursor-pointer"
+              className="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-[12px] bg-[#0D331E] px-5 text-[15px] font-bold text-white shadow-[0_14px_34px_rgba(13,51,30,0.22)] transition-colors hover:bg-[#082314] cursor-pointer"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-[18px] w-[18px]" />
               <span>Plots Khojein</span>
             </button>
           </div>
         </div>
 
         {/* Bottom Trust Strip */}
-        <div className="grid min-h-[62px] grid-cols-1 sm:grid-cols-2 md:grid-cols-4 border-t border-[#E6ECEF] divide-y sm:divide-y-0 sm:divide-x divide-[#E6ECEF]">
-          <div className="flex items-center gap-3 px-5 py-3">
+        <div className="grid min-h-[70px] grid-cols-1 sm:grid-cols-2 md:grid-cols-4 border-t border-[#E6ECEF] divide-y sm:divide-y-0 sm:divide-x divide-[#E6ECEF]">
+          <div className="flex items-center gap-3.5 px-6 py-3.5">
             <ShieldCheck className="h-5 w-5 shrink-0 text-[#0D331E]" />
             <div>
-              <div className="text-[12px] font-bold text-[#0E1B2A]">100% Verified Projects</div>
-              <div className="text-[11px] text-[#667586]">Khatiyan &amp; Mutation pakka</div>
+              <div className="text-[12.5px] font-bold text-[#0E1B2A]">100% Verified Projects</div>
+              <div className="text-[11.5px] text-[#667586]">Khatiyan &amp; Mutation pakka</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 px-5 py-3">
+          <div className="flex items-center gap-3.5 px-6 py-3.5">
             <BarChart3 className="h-5 w-5 shrink-0 text-[#0D331E]" />
             <div>
-              <div className="text-[12px] font-bold text-[#0E1B2A]">Growth-Focused Areas</div>
-              <div className="text-[11px] text-[#667586]">Bhagalpur ke 8 prime corridors</div>
+              <div className="text-[12.5px] font-bold text-[#0E1B2A]">Growth-Focused Areas</div>
+              <div className="text-[11.5px] text-[#667586]">Bhagalpur ke 8 prime corridors</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 px-5 py-3">
+          <div className="flex items-center gap-3.5 px-6 py-3.5">
             <Users className="h-5 w-5 shrink-0 text-[#0D331E]" />
             <div>
-              <div className="text-[12px] font-bold text-[#0E1B2A]">Expert Advisory</div>
-              <div className="text-[11px] text-[#667586]">Shortlist se Registry tak saath</div>
+              <div className="text-[12.5px] font-bold text-[#0E1B2A]">Expert Advisory</div>
+              <div className="text-[11.5px] text-[#667586]">Shortlist se Registry tak saath</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 px-5 py-3">
+          <div className="flex items-center gap-3.5 px-6 py-3.5">
             <Scale className="h-5 w-5 shrink-0 text-[#0D331E]" />
             <div>
-              <div className="text-[12px] font-bold text-[#0E1B2A]">Saaf &amp; Transparent</div>
-              <div className="text-[11px] text-[#667586]">Zero hidden cost deal</div>
+              <div className="text-[12.5px] font-bold text-[#0E1B2A]">Saaf &amp; Transparent</div>
+              <div className="text-[11.5px] text-[#667586]">Zero hidden cost deal</div>
             </div>
           </div>
         </div>

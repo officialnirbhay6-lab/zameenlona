@@ -193,12 +193,12 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                 </div>
                 <div className="rounded-xl border border-[#E6ECEF] bg-[#FAFAF7] px-4 py-2 text-right">
                   <div className="text-[10px] font-bold uppercase text-[#667586]">
-                    Typical Rate
+                    Typical Rate (720 sq. ft. / Katha)
                   </div>
                   <div className="text-sm font-extrabold text-[#0D331E]">
-                    {area.priceRangeSqFt} / sq. ft.
+                    {area.priceRangeKatha}
                   </div>
-                  <div className="text-[11px] text-[#667586]">{area.priceRangeKatha}</div>
+                  <div className="text-[11px] text-[#667586]">{area.priceRangeSqFt}</div>
                 </div>
               </div>
 

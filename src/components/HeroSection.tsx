@@ -1,15 +1,19 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
+import { AreaId } from '../types/realEstate';
+import { HeroIsometricGraphic } from './Illustrations';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onSelectAreaById?: (id: AreaId) => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectAreaById }) => {
   return (
     <section className="zl-hero">
-      {/* Desktop & Tablet Right Isometric Bhagalpur Map Cover */}
-      <img
-        src="/images/bhagalpur-hero-map.jpg"
-        alt="Bhagalpur ke top areas ka isometric map — Tilkamanjhi, Zero Mile, Barari, Sabour aur Jichho Bypass"
-        className="zl-hero-cover hidden lg:block"
-      />
+      {/* Desktop & Tablet Minimal Integrated Isometric Bhagalpur Graphic */}
+      <div className="zl-hero-cover hidden lg:block">
+        <HeroIsometricGraphic onSelectAreaById={onSelectAreaById} />
+      </div>
 
       <div className="zl-hero-copy-wrap">
         <div className="zl-hero-copy">
@@ -36,7 +40,7 @@ export const HeroSection: React.FC = () => {
           </p>
 
           {/* Rotating Tagline */}
-          <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] sm:text-[21px] font-bold tracking-tight text-[#0E1B2A]">
+          <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] sm:text-[21px] font-bold tracking-tight text-[#0E1B2A]">
             <span className="inline-flex items-center gap-2 shrink-0 whitespace-nowrap">
               <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D8B77B]/60 bg-white shadow-xs">
                 <ShieldCheck className="h-4 w-4 text-[#BC831D]" />
@@ -53,14 +57,10 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Isometric Map Artwork */}
-      <div className="lg:hidden relative z-[4] px-4 pb-12">
-        <div className="overflow-hidden rounded-2xl border border-[#E6ECEF] shadow-sm">
-          <img
-            src="/images/bhagalpur-hero-map.jpg"
-            alt="Bhagalpur Top Real Estate Corridors Map"
-            className="h-[240px] w-full object-cover object-center"
-          />
+      {/* Mobile Minimal Isometric Graphic (blended seamlessly, no boxed photo) */}
+      <div className="lg:hidden relative z-[4] px-2 pb-16">
+        <div className="h-[220px] w-full overflow-hidden">
+          <HeroIsometricGraphic onSelectAreaById={onSelectAreaById} />
         </div>
       </div>
     </section>

@@ -99,7 +99,12 @@ export function App() {
       <main className="flex-1">
         {activeTab === 'home' && (
           <>
-            <HeroSection />
+            <HeroSection
+              onSelectAreaById={(id) => {
+                const area = BHAGALPUR_AREAS.find((a) => a.id === id);
+                if (area) setSelectedAreaModal(area);
+              }}
+            />
 
             <SearchTrustBar
               filters={filters}
