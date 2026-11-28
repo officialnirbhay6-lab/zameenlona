@@ -23,9 +23,9 @@ export const HeroIsometricGraphic: React.FC<{
     { id: 'sabour', label: 'Sabour', x: 1396, y: 372, tone: 'green', pillW: 72 },
     { id: 'adampur', label: 'Adampur', x: 706, y: 248, tone: 'gold', pillW: 84 },
     { id: 'tilkamanjhi', label: 'Tilkamanjhi', x: 710, y: 372, tone: 'green', pillW: 96 },
-    { id: 'mundichak', label: 'Mundichak', x: 705, y: 538, tone: 'green', pillW: 92 },
-    { id: 'jicho-bypass', label: 'Jicho Bypass', x: 1138, y: 494, tone: 'gold', pillW: 102 },
-    { id: 'jagdishpur', label: 'Jagdishpur', x: 962, y: 592, tone: 'green', pillW: 94 },
+    { id: 'mundichak', label: 'Mundichak', x: 705, y: 472, tone: 'green', pillW: 92 },
+    { id: 'jicho-bypass', label: 'Jicho Bypass', x: 1138, y: 452, tone: 'gold', pillW: 102 },
+    { id: 'jagdishpur', label: 'Jagdishpur', x: 962, y: 492, tone: 'green', pillW: 94 },
   ];
 
   return (
@@ -33,7 +33,7 @@ export const HeroIsometricGraphic: React.FC<{
       viewBox={mobileCrop ? '600 10 980 700' : '0 0 1600 900'}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      preserveAspectRatio={mobileCrop ? 'xMidYMid slice' : 'xMaxYMid slice'}
+      preserveAspectRatio={mobileCrop ? 'xMidYMid slice' : 'xMaxYMin slice'}
       className="relative z-[2] w-full h-full select-none"
       aria-label="3D isometric map of Bhagalpur boundary-walled plots and 4-way chowks"
     >

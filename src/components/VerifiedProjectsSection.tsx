@@ -96,7 +96,7 @@ export const VerifiedProjectsSection: React.FC<VerifiedProjectsSectionProps> = (
                       {project.name}
                     </h3>
                     <p className="mt-0.5 text-[12.5px] font-medium text-[#667586]">
-                      {project.areaName}
+                      {project.locationDetail}
                     </p>
                   </div>
 
