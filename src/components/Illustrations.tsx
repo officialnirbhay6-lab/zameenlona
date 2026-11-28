@@ -541,7 +541,7 @@ export const HeroIsometricGraphic: React.FC<{
       <rect width="1120" height="560" fill="url(#heroWarmGlow)" />
 
       {/* Subtle Distant City Skyline Silhouette (left-center horizon behind trees) */}
-      <g opacity="0.2" fill="#4E6F5E">
+      <g opacity="0.18" fill="#4E6F5E">
         <rect x="275" y="346" width="16" height="48" rx="1" />
         <rect x="296" y="324" width="22" height="70" rx="1" />
         <rect x="324" y="348" width="18" height="46" rx="1" />
@@ -551,9 +551,10 @@ export const HeroIsometricGraphic: React.FC<{
         <rect x="428" y="356" width="16" height="38" rx="1" />
       </g>
 
-      {/* Isometric Land Grid (right 65% of canvas) */}
+      {/* === ISOMETRIC GRASS LAWNS, PARKS, PLOTTED LANDS & ROAD NETWORK === */}
       <g>
-        <g stroke="#E3DFD1" strokeOpacity="0.75" strokeWidth="1.4">
+        {/* Subtle Isometric Parcel Grid */}
+        <g stroke="#E0DCD0" strokeOpacity="0.65" strokeWidth="1.2">
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
             <line key={`nw-${i}`} x1={320 + i * 78} y1={490} x2={640 + i * 78} y2={40} />
           ))}
@@ -562,144 +563,232 @@ export const HeroIsometricGraphic: React.FC<{
           ))}
         </g>
 
-        {/* Soft Translucent Isometric Plot Blocks */}
-        <polygon points="505,190 595,165 655,212 565,238" fill="#E6EFE7" fillOpacity="0.68" />
-        <polygon points="575,244 665,218 728,266 638,294" fill="#DCE9DF" fillOpacity="0.72" />
-        <polygon points="650,300 742,272 805,320 712,348" fill="#F2EBDC" fillOpacity="0.72" />
-        <polygon points="755,216 845,190 912,238 822,265" fill="#E2EDE5" fillOpacity="0.72" />
-        <polygon points="846,272 938,244 1005,292 912,320" fill="#DDEADF" fillOpacity="0.72" />
-        <polygon points="440,295 530,268 592,315 502,342" fill="#EAEFE4" fillOpacity="0.68" />
-        <polygon points="538,365 630,338 696,386 604,414" fill="#E4EDE4" fillOpacity="0.72" />
+        {/* Lush Isometric Grass Lawns & Landscaped Green Blocks */}
+        <polygon points="485,186 602,154 670,208 552,240" fill="#D2E6D6" fillOpacity="0.88" />
+        <polygon points="568,242 678,210 744,264 634,296" fill="#C4DFCA" fillOpacity="0.9" />
+        <polygon points="650,298 756,266 822,320 716,352" fill="#E9E7D5" fillOpacity="0.82" />
+        <polygon points="748,212 856,180 924,234 816,266" fill="#C9E2CE" fillOpacity="0.9" />
+        <polygon points="842,268 952,236 1022,290 912,322" fill="#D5E9D8" fillOpacity="0.9" />
+        <polygon points="434,294 536,264 602,316 500,346" fill="#D9EAD8" fillOpacity="0.85" />
+        <polygon points="536,362 642,330 712,384 606,416" fill="#C7E1CB" fillOpacity="0.9" />
+        <polygon points="732,336 868,296 936,350 800,390" fill="#CFE6D3" fillOpacity="0.88" />
+        {/* Ganga Riverbank Green Grass Strip */}
+        <path
+          d="M685 110 C755 148, 865 182, 1120 228 L1120 198 C875 152, 780 105, 725 45 Z"
+          fill="#C2DFC8"
+          fillOpacity="0.78"
+        />
 
-        {/* Main Highway Corridors */}
-        <path d="M360 398 C520 335, 700 282, 1110 250" stroke="#FFFFFF" strokeOpacity="0.9" strokeWidth="13" strokeLinecap="round" />
-        <path d="M360 398 C520 335, 700 282, 1110 250" stroke="#D2CCB9" strokeWidth="1.3" strokeDasharray="7 6" />
-        <path d="M665 460 C725 360, 795 255, 868 110" stroke="#FFFFFF" strokeOpacity="0.9" strokeWidth="11" strokeLinecap="round" />
-        <path d="M445 252 C565 292, 680 342, 855 435" stroke="#FFFFFF" strokeOpacity="0.88" strokeWidth="9" strokeLinecap="round" />
+        {/* Minimal Grass Blade Tufts on Lawns */}
+        {[
+          [532, 206],
+          [622, 272],
+          [694, 248],
+          [774, 232],
+          [892, 278],
+          [944, 294],
+          [616, 386],
+          [668, 368],
+          [766, 348],
+          [838, 356],
+          [508, 316],
+          [744, 152],
+        ].map(([gx, gy], idx) => (
+          <g key={`grass-${idx}`} stroke="#3C7F57" strokeWidth="1.4" strokeLinecap="round" opacity="0.75">
+            <path d={`M${gx} ${gy} Q${gx - 2} ${gy - 6} ${gx - 5} ${gy - 8}`} />
+            <path d={`M${gx} ${gy} L${gx} ${gy - 8}`} />
+            <path d={`M${gx} ${gy} Q${gx + 2} ${gy - 6} ${gx + 5} ${gy - 8}`} />
+          </g>
+        ))}
+
+        {/* === DETAILED ISOMETRIC PAVED ROADS & INTERSECTIONS === */}
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          {/* NH-33 / Sabour Main Highway */}
+          <path d="M350 402 C520 338, 705 282, 1115 248" stroke="#DDD8C8" strokeWidth="22" />
+          <path d="M350 402 C520 338, 705 282, 1115 248" stroke="#FFFFFF" strokeWidth="17" />
+          <path d="M350 402 C520 338, 705 282, 1115 248" stroke="#9AA99E" strokeWidth="1.5" strokeDasharray="8 7" />
+
+          {/* Barari – Zero Mile – Jicho Bypass North-South Arterial */}
+          <path d="M652 468 C718 362, 792 252, 872 106" stroke="#DDD8C8" strokeWidth="19" />
+          <path d="M652 468 C718 362, 792 252, 872 106" stroke="#FFFFFF" strokeWidth="14.5" />
+          <path d="M652 468 C718 362, 792 252, 872 106" stroke="#9AA99E" strokeWidth="1.4" strokeDasharray="7 6" />
+
+          {/* Adampur – Tilkamanjhi – Jicho Bypass – Jagdishpur Link Road */}
+          <path d="M442 248 C568 292, 686 344, 864 438" stroke="#DDD8C8" strokeWidth="16" />
+          <path d="M442 248 C568 292, 686 344, 864 438" stroke="#FFFFFF" strokeWidth="12" />
+          <path d="M442 248 C568 292, 686 344, 864 438" stroke="#9AA99E" strokeWidth="1.2" strokeDasharray="6 6" />
+
+          {/* Mundichak – Tilkamanjhi Cross Street */}
+          <path d="M472 346 L678 176" stroke="#DDD8C8" strokeWidth="13" />
+          <path d="M472 346 L678 176" stroke="#FFFFFF" strokeWidth="9.5" />
+        </g>
+
+        {/* Zero Mile Chowk Roundabout Island */}
+        <g transform="translate(794, 272)">
+          <ellipse cx="0" cy="0" rx="22" ry="12" fill="#FFFFFF" stroke="#DDD8C8" strokeWidth="2.5" />
+          <ellipse cx="0" cy="0" rx="11" ry="6" fill="#2E6F49" />
+          <circle cx="0" cy="-1" r="3" fill="#BC831D" />
+        </g>
+
+        {/* Tilkamanjhi Chowk Roundabout Island */}
+        <g transform="translate(562, 294)">
+          <ellipse cx="0" cy="0" rx="16" ry="9" fill="#FFFFFF" stroke="#DDD8C8" strokeWidth="2" />
+          <ellipse cx="0" cy="0" rx="8" ry="4.5" fill="#0D331E" />
+          <circle cx="0" cy="-0.5" r="2.2" fill="#BC831D" />
+        </g>
 
         {/* River Ganges + Vikramshila Setu (upper-right) */}
         <path
           d="M715 -10 C775 78, 865 142, 1135 205 L1135 128 C915 72, 845 32, 795 -10 Z"
           fill="url(#gangaGrad)"
         />
-        <path d="M845 78 Q915 95 975 112" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M842 128 L912 36" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
-        <path d="M842 128 L912 36" stroke="#0D331E" strokeOpacity="0.4" strokeWidth="1.2" />
+        <path d="M845 78 Q915 95 975 112" stroke="#FFFFFF" strokeOpacity="0.72" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M842 128 L912 36" stroke="#DDD8C8" strokeWidth="9" strokeLinecap="round" />
+        <path d="M842 128 L912 36" stroke="#FFFFFF" strokeWidth="6.5" strokeLinecap="round" />
+        <path d="M842 128 L912 36" stroke="#0D331E" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="4 4" />
         {[0.25, 0.5, 0.75].map((t, idx) => (
-          <circle key={idx} cx={842 + (912 - 842) * t} cy={128 + (36 - 128) * t} r="2.2" fill="#BC831D" />
+          <circle key={idx} cx={842 + (912 - 842) * t} cy={128 + (36 - 128) * t} r="2.4" fill="#BC831D" />
         ))}
 
-        {/* === RICH 3D ISOMETRIC BUILDINGS === */}
-        {/* 1. Zero Mile Twin Commercial Towers */}
-        <g transform="translate(788, 134)">
-          <polygon points="0,24 20,14 40,24 20,34" fill="#0D331E" />
-          <polygon points="0,24 20,34 20,94 0,84" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="40,24 20,34 20,94 40,84" fill="#D4E2DA" stroke="#0D331E" strokeOpacity="0.2" />
-          <rect x="5" y="38" width="10" height="4" fill="#BC831D" fillOpacity="0.8" />
-          <rect x="5" y="48" width="10" height="4" fill="#0D331E" fillOpacity="0.22" />
-          <rect x="5" y="58" width="10" height="4" fill="#0D331E" fillOpacity="0.22" />
-          <rect x="5" y="68" width="10" height="4" fill="#0D331E" fillOpacity="0.22" />
-          {/* Adjacent Glass Tower */}
-          <g transform="translate(46, 18)">
-            <polygon points="0,18 16,10 32,18 16,26" fill="#BC831D" />
-            <polygon points="0,18 16,26 16,74 0,66" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-            <polygon points="32,18 16,26 16,74 32,66" fill="#DCE7E0" stroke="#0D331E" strokeOpacity="0.2" />
-            <rect x="4" y="30" width="8" height="3.5" fill="#0D331E" fillOpacity="0.25" />
-            <rect x="4" y="39" width="8" height="3.5" fill="#0D331E" fillOpacity="0.25" />
-            <rect x="4" y="48" width="8" height="3.5" fill="#0D331E" fillOpacity="0.25" />
+        {/* === ARCHITECTURAL 3D ISOMETRIC BUILDINGS === */}
+
+        {/* 1. Zero Mile Landmark Twin Setback Towers */}
+        <g transform="translate(790, 124)">
+          <polygon points="0,84 24,96 52,82 28,70" fill="#0D331E" fillOpacity="0.1" />
+          <polygon points="0,24 22,13 44,24 22,35" fill="#164A2C" />
+          <polygon points="0,24 22,35 22,94 0,83" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.22" />
+          <polygon points="44,24 22,35 22,94 44,83" fill="#CFE0D6" stroke="#0D331E" strokeOpacity="0.22" />
+          <g transform="translate(7, -11)">
+            <polygon points="0,16 15,8 30,16 15,24" fill="#0D331E" />
+            <polygon points="0,16 15,24 15,35 0,27" fill="#F8EFE0" stroke="#0D331E" strokeOpacity="0.2" />
+            <polygon points="30,16 15,24 15,35 30,27" fill="#D8B77B" stroke="#0D331E" strokeOpacity="0.2" />
+            <line x1="15" y1="8" x2="15" y2="-4" stroke="#BC831D" strokeWidth="1.6" />
+          </g>
+          {[36, 46, 56, 66, 76].map((wy, idx) => (
+            <g key={idx}>
+              <polygon points={`4,${wy} 18,${wy + 7} 18,${wy + 11} 4,${wy + 4}`} fill={idx === 0 ? '#BC831D' : '#8DB49E'} fillOpacity="0.72" />
+              <polygon points={`26,${wy + 7} 40,${wy} 40,${wy + 4} 26,${wy + 11}`} fill="#6C947D" fillOpacity="0.45" />
+            </g>
+          ))}
+          <polygon points="4,80 18,87 18,92 4,85" fill="#BC831D" />
+
+          <g transform="translate(48, 22)">
+            <polygon points="0,18 17,9 34,18 17,27" fill="#BC831D" />
+            <polygon points="0,18 17,27 17,74 0,65" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+            <polygon points="34,18 17,27 17,74 34,65" fill="#D7E5DC" stroke="#0D331E" strokeOpacity="0.2" />
+            {[29, 38, 47, 56].map((wy, idx) => (
+              <g key={idx}>
+                <polygon points={`3,${wy} 14,${wy + 5.5} 14,${wy + 9} 3,${wy + 3.5}`} fill="#92B8A2" fillOpacity="0.7" />
+                <polygon points={`20,${wy + 5.5} 31,${wy} 31,${wy + 3.5} 20,${wy + 9}`} fill="#729B84" fillOpacity="0.45" />
+              </g>
+            ))}
           </g>
         </g>
 
-        {/* 2. Tilkamanjhi Civic Hub + Mid-Rise Plaza */}
-        <g transform="translate(592, 186)">
-          <polygon points="0,18 20,9 40,18 20,27" fill="#BC831D" />
-          <polygon points="0,18 20,27 20,66 0,57" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="40,18 20,27 20,66 40,57" fill="#DFEAE3" stroke="#0D331E" strokeOpacity="0.2" />
-          <rect x="5" y="31" width="10" height="4" fill="#0D331E" fillOpacity="0.25" />
-          <rect x="5" y="41" width="10" height="4" fill="#0D331E" fillOpacity="0.25" />
-          {/* Adjacent Building */}
-          <g transform="translate(42, 16)">
-            <polygon points="0,14 14,7 28,14 14,21" fill="#0D331E" />
-            <polygon points="0,14 14,21 14,48 0,41" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-            <polygon points="28,14 14,21 14,48 28,41" fill="#E6EFE9" stroke="#0D331E" strokeOpacity="0.2" />
+        {/* 2. Tilkamanjhi Architectural Civic Plaza & Pitched-Crown Complex */}
+        <g transform="translate(592, 176)">
+          <polygon points="0,60 24,72 52,58 28,46" fill="#0D331E" fillOpacity="0.09" />
+          <polygon points="0,20 22,9 44,20 22,31" fill="#0D331E" />
+          <polygon points="0,20 22,31 22,68 0,57" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="44,20 22,31 22,68 44,57" fill="#D9E6DE" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="8,16 22,4 36,16 22,23" fill="#BC831D" />
+          {[32, 41].map((wy, idx) => (
+            <g key={idx}>
+              <polygon points={`4,${wy} 18,${wy + 7} 18,${wy + 11} 4,${wy + 4}`} fill="#8FB6A0" fillOpacity="0.7" />
+              <polygon points={`26,${wy + 7} 40,${wy} 40,${wy + 4} 26,${wy + 11}`} fill="#709882" fillOpacity="0.45" />
+            </g>
+          ))}
+          <polygon points="7,54 15,58 15,64 7,60" fill="#BC831D" />
+          <g transform="translate(46, 16)">
+            <polygon points="0,14 15,6 30,14 15,22" fill="#BC831D" />
+            <polygon points="0,14 15,22 15,50 0,42" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+            <polygon points="30,14 15,22 15,50 30,42" fill="#E3ECE6" stroke="#0D331E" strokeOpacity="0.2" />
+            <polygon points="3,26 12,30.5 12,34 3,29.5" fill="#92B8A2" fillOpacity="0.7" />
+            <polygon points="3,34 12,38.5 12,42 3,37.5" fill="#92B8A2" fillOpacity="0.7" />
           </g>
         </g>
 
-        {/* 3. Barari Riverfront Apartments */}
-        <g transform="translate(724, 96)">
-          <polygon points="0,14 16,7 32,14 16,21" fill="#0D331E" />
-          <polygon points="0,14 16,21 16,52 0,45" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="32,14 16,21 16,52 32,45" fill="#DCE7E0" stroke="#0D331E" strokeOpacity="0.2" />
-          <rect x="4" y="25" width="8" height="3.5" fill="#BC831D" fillOpacity="0.7" />
-          <rect x="4" y="33" width="8" height="3.5" fill="#0D331E" fillOpacity="0.22" />
+        {/* 3. Barari Riverfront Terraced Residency */}
+        <g transform="translate(722, 90)">
+          <polygon points="0,15 18,6 36,15 18,24" fill="#0D331E" />
+          <polygon points="0,15 18,24 18,56 0,47" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="36,15 18,24 18,56 36,47" fill="#D7E5DD" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="3,25 15,31 15,34 3,28" fill="#BC831D" fillOpacity="0.85" />
+          <polygon points="3,34 15,40 15,43 3,37" fill="#8FB6A0" fillOpacity="0.7" />
+          <polygon points="21,31 33,25 33,28 21,34" fill="#709882" fillOpacity="0.45" />
         </g>
 
-        {/* 4. Sabour Institutional Campus Buildings */}
-        <g transform="translate(918, 224)">
-          <polygon points="0,14 22,5 44,14 22,23" fill="#0D331E" />
-          <polygon points="0,14 22,23 22,50 0,41" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="44,14 22,23 22,50 44,41" fill="#DCE7DF" stroke="#0D331E" strokeOpacity="0.2" />
-          <rect x="6" y="27" width="10" height="4" fill="#BC831D" fillOpacity="0.65" />
-          <g transform="translate(46, 12)">
-            <polygon points="0,12 14,6 28,12 14,18" fill="#184C2F" />
-            <polygon points="0,12 14,18 14,38 0,32" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-            <polygon points="28,12 14,18 14,38 28,32" fill="#E5EFE8" stroke="#0D331E" strokeOpacity="0.2" />
+        {/* 4. Sabour BAU Campus Complex */}
+        <g transform="translate(918, 218)">
+          <polygon points="0,15 24,4 48,15 24,26" fill="#0D331E" />
+          <polygon points="0,15 24,26 24,54 0,43" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="48,15 24,26 24,54 48,43" fill="#D7E5DC" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="14,12 24,0 34,12 24,18" fill="#BC831D" />
+          <polygon points="5,27 19,34 19,38 5,31" fill="#8FB6A0" fillOpacity="0.7" />
+          <polygon points="29,34 43,27 43,31 29,38" fill="#709882" fillOpacity="0.45" />
+          <g transform="translate(50, 12)">
+            <polygon points="0,12 14,5 28,12 14,19" fill="#184C2F" />
+            <polygon points="0,12 14,19 14,40 0,33" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+            <polygon points="28,12 14,19 14,40 28,33" fill="#E2EDE6" stroke="#0D331E" strokeOpacity="0.2" />
           </g>
         </g>
 
-        {/* 5. Jicho Bypass Gated Villas */}
-        <g transform="translate(740, 290)">
-          <polygon points="0,14 16,6 32,14 16,22" fill="#0D331E" />
-          <polygon points="0,14 16,22 16,42 0,34" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="32,14 16,22 16,42 32,34" fill="#E8EFEA" stroke="#0D331E" strokeOpacity="0.2" />
+        {/* 5. Jicho Bypass Modern Pitched-Roof Gated Villas */}
+        {[
+          { x: 740, y: 288, roof: '#0D331E' },
+          { x: 786, y: 306, roof: '#BC831D' },
+          { x: 832, y: 324, roof: '#0D331E' },
+        ].map((v, i) => (
+          <g key={`villa-${i}`} transform={`translate(${v.x}, ${v.y})`}>
+            <polygon points="0,14 16,3 32,14 16,22" fill={v.roof} />
+            <polygon points="2,15 16,22 16,40 2,33" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+            <polygon points="30,15 16,22 16,40 30,33" fill="#E3EDE6" stroke="#0D331E" strokeOpacity="0.2" />
+            <polygon points="6,24 12,27 12,35 6,32" fill="#BC831D" fillOpacity="0.85" />
+            <polygon points="20,24 26,21 26,26 20,29" fill="#8FB6A0" fillOpacity="0.7" />
+          </g>
+        ))}
+
+        {/* 6. Adampur & Mundichak Multi-Story Urban Homes */}
+        <g transform="translate(500, 144)">
+          <polygon points="0,15 17,7 34,15 17,23" fill="#0D331E" />
+          <polygon points="0,15 17,23 17,48 0,40" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="34,15 17,23 17,48 34,40" fill="#DEE9E2" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="4,24 14,29 14,32.5 4,27.5" fill="#BC831D" fillOpacity="0.75" />
+          <polygon points="4,32 14,37 14,40.5 4,35.5" fill="#8FB6A0" fillOpacity="0.7" />
         </g>
-        <g transform="translate(784, 308)">
-          <polygon points="0,12 14,5 28,12 14,19" fill="#BC831D" />
-          <polygon points="0,12 14,19 14,36 0,29" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="28,12 14,19 14,36 28,29" fill="#E8EFEA" stroke="#0D331E" strokeOpacity="0.2" />
-        </g>
-        <g transform="translate(830, 326)">
-          <polygon points="0,12 13,6 26,12 13,18" fill="#0D331E" />
-          <polygon points="0,12 13,18 13,34 0,28" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="26,12 13,18 13,34 26,28" fill="#DCE6E0" stroke="#0D331E" strokeOpacity="0.2" />
+        <g transform="translate(518, 286)">
+          <polygon points="0,15 16,7 32,15 16,23" fill="#184C2F" />
+          <polygon points="0,15 16,23 16,50 0,42" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="32,15 16,23 16,50 32,42" fill="#DCE6DF" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="4,24 13,28.5 13,32 4,27.5" fill="#8FB6A0" fillOpacity="0.75" />
+          <polygon points="4,32 13,36.5 13,40 4,35.5" fill="#BC831D" fillOpacity="0.75" />
         </g>
 
-        {/* 6. Adampur & Mundichak Residential Towers */}
-        <g transform="translate(502, 148)">
-          <polygon points="0,14 16,7 32,14 16,21" fill="#0D331E" />
-          <polygon points="0,14 16,21 16,44 0,37" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="32,14 16,21 16,44 32,37" fill="#E2EAE5" stroke="#0D331E" strokeOpacity="0.2" />
-        </g>
-        <g transform="translate(524, 294)">
-          <polygon points="0,14 15,7 30,14 15,21" fill="#0D331E" />
-          <polygon points="0,14 15,21 15,44 0,37" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="30,14 15,21 15,44 30,37" fill="#DCE6DF" stroke="#0D331E" strokeOpacity="0.2" />
-        </g>
-
-        {/* 7. Jagdishpur Plotted Homes */}
-        <g transform="translate(618, 358)">
-          <polygon points="0,12 13,5 26,12 13,19" fill="#BC831D" />
-          <polygon points="0,12 13,19 13,34 0,27" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
-          <polygon points="26,12 13,19 13,34 26,27" fill="#E6EFE8" stroke="#0D331E" strokeOpacity="0.2" />
+        {/* 7. Jagdishpur Plotted Bungalow */}
+        <g transform="translate(616, 354)">
+          <polygon points="0,13 15,3 30,13 15,21" fill="#BC831D" />
+          <polygon points="2,14 15,21 15,37 2,30" fill="#FFFFFF" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="28,14 15,21 15,37 28,30" fill="#E6EFE8" stroke="#0D331E" strokeOpacity="0.2" />
+          <polygon points="6,23 11,25.5 11,32 6,29.5" fill="#0D331E" />
         </g>
 
         {/* === LUSH MINIMAL TREES ACROSS CORRIDORS === */}
         {[
-          [540, 212, 7.5],
-          [556, 224, 6],
-          [686, 228, 8],
-          [702, 238, 6],
-          [748, 256, 7.5],
-          [876, 288, 8],
-          [894, 296, 6],
-          [662, 340, 7.5],
-          [568, 360, 7],
-          [948, 302, 8.5],
-          [966, 308, 6],
+          [538, 210, 7.5],
+          [556, 222, 6],
+          [684, 226, 8],
+          [702, 236, 6],
+          [748, 254, 7.5],
+          [876, 286, 8],
+          [894, 294, 6],
+          [664, 338, 7.5],
+          [570, 358, 7],
+          [948, 300, 8.5],
+          [966, 306, 6],
           [854, 174, 7.5],
-          [704, 152, 7],
-          [888, 206, 7],
-          [616, 274, 7.5],
+          [704, 150, 7],
+          [888, 204, 7],
+          [616, 270, 7.5],
         ].map(([cx, cy, r], idx) => (
           <g key={idx}>
             <ellipse cx={cx} cy={cy + r} rx={r} ry={r * 0.42} fill="#0D331E" fillOpacity="0.12" />
@@ -709,12 +798,26 @@ export const HeroIsometricGraphic: React.FC<{
           </g>
         ))}
 
-        {/* Soft Rolling Green Foreground Hill & Detailed Tree Clusters (above Search Bar like zameenlo.in) */}
+        {/* Soft Rolling Green Grass Foreground Hill & Detailed Tree Clusters (above Search Bar) */}
         <path
-          d="M180 434 C335 384, 515 398, 668 438 C815 476, 955 414, 1120 444 L1120 560 L180 560 Z"
-          fill="#D4E5D7"
-          fillOpacity="0.82"
+          d="M170 434 C330 382, 510 394, 670 436 C820 474, 960 412, 1120 442 L1120 560 L170 560 Z"
+          fill="#CBE2CF"
+          fillOpacity="0.9"
         />
+        {[
+          [340, 424],
+          [462, 422],
+          [540, 428],
+          [688, 434],
+          [828, 444],
+          [972, 434],
+        ].map(([gx, gy], idx) => (
+          <g key={`fg-grass-${idx}`} stroke="#34754F" strokeWidth="1.5" strokeLinecap="round" opacity="0.8">
+            <path d={`M${gx} ${gy} Q${gx - 2} ${gy - 7} ${gx - 5} ${gy - 9}`} />
+            <path d={`M${gx} ${gy} L${gx} ${gy - 9}`} />
+            <path d={`M${gx} ${gy} Q${gx + 2} ${gy - 7} ${gx + 5} ${gy - 9}`} />
+          </g>
+        ))}
         {[
           [392, 418, 12],
           [416, 408, 16],
@@ -730,8 +833,8 @@ export const HeroIsometricGraphic: React.FC<{
         ].map(([cx, cy, r], idx) => (
           <g key={`fg-tree-${idx}`}>
             <rect x={cx - 1.6} y={cy + 6} width="3.2" height="14" fill="#5D4B34" />
-            <circle cx={cx} cy={cy} r={r} fill="#3F7C55" fillOpacity="0.88" />
-            <circle cx={cx + r * 0.28} cy={cy - r * 0.25} r={r * 0.7} fill="#5CA072" fillOpacity="0.85" />
+            <circle cx={cx} cy={cy} r={r} fill="#3A7850" fillOpacity="0.92" />
+            <circle cx={cx + r * 0.28} cy={cy - r * 0.25} r={r * 0.7} fill="#599D6F" fillOpacity="0.9" />
           </g>
         ))}
       </g>
