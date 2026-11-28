@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+:root {
+  --background: #FAFAF7;
+  --foreground: #0E1B2A;
+  --card: #FFFFFF;
+  --primary: #0D331E;
+  --primary-hover: #082314;
+  --accent: #14532D;
+  --gold: #BC831D;
+  --gold-soft: #D8B77B;
+  --sand-banner: #F8EFE0;
+  --ice-surface: #E6F0EA;
+  --border: #E6ECEF;
+  --border-subtle: #EEF2F4;
+  --muted: #4E5C6A;
+  --muted-light: #667586;
+  --radius: 0.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAFAF7;
+  color: #0E1B2A;
+  font-family: var(--font-sans);
+}
+
+/* Hero Section — faithful to zameenlo.in with Zameenlona forest-green & gold accent harmony */
+.zl-hero {
+  position: relative;
+  min-height: max(540px, min(40vw, 660px));
+  background: #FAFAF7;
+  overflow: hidden;
+}
+
+.zl-hero-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  pointer-events: none;
+  user-select: none;
+}
+
+.zl-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 76% 24%, rgba(188, 131, 29, 0.14), transparent 38%),
+    radial-gradient(circle at 20% 20%, rgba(13, 51, 30, 0.06), transparent 44%),
+    linear-gradient(90deg, #FAFAF7 0%, rgba(250, 250, 247, 0.96) 24%, rgba(250, 250, 247, 0.85) 40%, rgba(250, 250, 247, 0.34) 56%, rgba(250, 250, 247, 0) 76%);
+}
+
+.zl-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(250, 250, 247, 0) 0%, rgba(250, 250, 247, 0.78) 55%, #FAFAF7 100%);
+}
+
+@media (max-width: 1023px) {
+  .zl-hero::before {
+    background:
+      linear-gradient(180deg, #FAFAF7 0%, rgba(250, 250, 247, 0.97) 52%, rgba(250, 250, 247, 0.72) 72%, rgba(250, 250, 247, 0.1) 100%);
+  }
+}
+
+.zl-hero-copy-wrap {
+  position: relative;
+  z-index: 5;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 46px 32px 110px;
+}
+
+@media (min-width: 1024px) {
+  .zl-hero-copy-wrap {
+    padding: 50px 32px 116px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .zl-hero-copy-wrap {
+    padding: 28px 16px 24px;
+  }
+}
+
+.zl-hero-copy {
+  max-width: 515px;
+}
+
+.zl-hero-h1 {
+  font-size: max(30px, min(3.1vw, 39px));
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+  color: #0E1B2A;
+}
+
+@media (max-width: 1023px) {
+  .zl-hero-h1 {
+    font-size: max(32px, min(8.6vw, 42px));
+    line-height: 1.1;
+  }
+}
+
+/* 4-phrase rotating tagline identical to zameenlo.in timing */
+.zl-tagline-rotator {
+  display: inline-grid;
+  align-items: center;
+  vertical-align: middle;
+  overflow: hidden;
+  height: 1.45em;
+  line-height: 1.45;
+}
+
+.zl-tagline-rotator > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: zlTaglineRotate 12s infinite;
+  white-space: nowrap;
+}
+
+.zl-tagline-rotator > span:nth-child(1) {
+  animation-delay: 0s;
+}
+.zl-tagline-rotator > span:nth-child(2) {
+  animation-delay: 3s;
+}
+.zl-tagline-rotator > span:nth-child(3) {
+  animation-delay: 6s;
+}
+.zl-tagline-rotator > span:nth-child(4) {
+  animation-delay: 9s;
+}
+
+@keyframes zlTaglineRotate {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  27% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Subtle scrollbar polish */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
