@@ -18,11 +18,11 @@ export const HeroIsometricGraphic: React.FC<{
     tone: 'green' | 'gold';
     pillW: number;
   }[] = [
-    { id: 'barari', label: 'Barari', x: 1296, y: 238, tone: 'green', pillW: 66 },
-    { id: 'zero-mile', label: 'Zero Mile', x: 1152, y: 286, tone: 'gold', pillW: 84 },
-    { id: 'sabour', label: 'Sabour', x: 1412, y: 392, tone: 'green', pillW: 72 },
+    { id: 'barari', label: 'Barari', x: 1068, y: 226, tone: 'green', pillW: 66 },
+    { id: 'zero-mile', label: 'Zero Mile', x: 1152, y: 372, tone: 'gold', pillW: 84 },
+    { id: 'sabour', label: 'Sabour', x: 1396, y: 372, tone: 'green', pillW: 72 },
     { id: 'adampur', label: 'Adampur', x: 706, y: 248, tone: 'gold', pillW: 84 },
-    { id: 'tilkamanjhi', label: 'Tilkamanjhi', x: 716, y: 368, tone: 'green', pillW: 96 },
+    { id: 'tilkamanjhi', label: 'Tilkamanjhi', x: 710, y: 372, tone: 'green', pillW: 96 },
     { id: 'mundichak', label: 'Mundichak', x: 705, y: 538, tone: 'green', pillW: 92 },
     { id: 'jicho-bypass', label: 'Jicho Bypass', x: 1138, y: 494, tone: 'gold', pillW: 102 },
     { id: 'jagdishpur', label: 'Jagdishpur', x: 962, y: 592, tone: 'green', pillW: 94 },
